@@ -5,8 +5,19 @@
 dotfiles that just makes everything transparent
 
 # Installation
+Requires `stow`. Back up any conflicting files (like `~/.bashrc`) first.
+
 ```bash
 git clone https://github.com/trentquacks/transparent-arch-theme.git ~/dotfiles
+mkdir -p ~/.config ~/.themes
+
+stow --no-folding -d ~/dotfiles -t ~ home
+stow --no-folding -d ~/dotfiles -t ~/.config .config
+stow -d ~/dotfiles -t ~/.themes themes
+
+# gtk4 theme + wallpaper timer
+ln -sfn ~/.themes/Orianin-Dark-Compact-Transparent/gtk-4.0/{assets,gtk.css,gtk-dark.css} ~/.config/gtk-4.0/
+systemctl --user enable --now wallpaper-changer.timer
 ```
 
 # Packages
