@@ -48,8 +48,8 @@ selected_wallpaper=${time_wallpaper[wallpaper_index]}
 awww img "$selected_wallpaper" --transition-type outer --transition-pos 0.854,0.977 --transition-step 90 --transition-fps 80 
 
 # Update hyprlock
-conf="$HOME/.config/hypr/hyprlock.conf"
-sed -i "/^background {/,/^}/{s|^[[:space:]]*path =.*|    path = $selected_wallpaper|}" "$conf"
+mkdir -p "$HOME/.cache"
+printf '$wallpaper = %s\n' "$selected_wallpaper" > "$HOME/.cache/hyprlock-wallpaper.conf"
 
 # Get file depth for info.. (wehe)
 file_depth=$(echo $selected_wallpaper | grep -o / | wc -l)

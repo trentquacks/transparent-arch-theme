@@ -1,0 +1,7 @@
+# Auto-generated / runtime files
+.config/wayle/runtime.toml
+.config/wayle/schema.json
+.config/wayle/themes/schema.json
+*.bak
+*.bk
+*~

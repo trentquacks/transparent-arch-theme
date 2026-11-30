@@ -5,39 +5,37 @@
 dotfiles that just makes everything transparent
 
 # Installation
-W.I.P
-
-this might work
 ```bash
-git clone https://github.com/perlastrent123/transparent-arch-theme.git
+git clone https://github.com/trentquacks/transparent-arch-theme.git ~/dotfiles
 ```
 
 # Packages
+
+### wm
 ```bash
-7zip basedpyright bluez bluez-utils clipse cmatrix fcitx5-configtool fcitx5-mozc hypridle hyprlock hyprpicker hyprpolkitagent hyprshot hyprsunset inotify-tools jp2a kitty mpv nautilus neovim networkmanager pavucontrol pipewire-alsa pipewire-pulse qt5-wayland stow awww tofi vim xdg-desktop-portal-hyprland xdg-terminal-exec xorg-xrdb xwaylandvideobridge yay yazi chafa qview wayle zen-browser
+hyprland hypridle hyprlock hyprsunset hyprshot hyprpicker hyprshutdown hyprpolkitagent xdg-desktop-portal-hyprland
 ```
 
-# Looks
+### shell
 ```bash
-bibata-cursor-theme-bin 
-cbonsai-git 
-ttf-jetbrains-mono-nerd
-ttf-nerd-fonts-symbols
-ttf-nerd-fonts-symbols-common
-ttf-space-mono-nerd
-inter-font
+wayle-bin tofi awww clipse
 ```
 
-# Themed Apps
+### terminal
+```bash
+kitty neovim yazi chafa
+```
 
-- [discord](https://aur.archlinux.org/packages/vesktop)
-- [gtk](https://archlinux.org/packages/extra/x86_64/nwg-look/)
+### apps
+```bash
+nautilus vesktop
+```
+
+### theming
+```bash
+nwg-look bibata-cursor-theme-bin adwaita-fonts inter-font ttf-space-mono-nerd ttf-nerd-fonts-symbols
+```
 
 # Notes
-custom systemd services are available in the config files (just time-based wallpaper changer)
-
-## Fonts
-ttf-spacemono
-ttf-space-mono-nerd
-noto-fonts
-noto-fonts-cjk
+- Includes a custom `systemd` user timer (`wallpaper-changer.timer`) for time-based day/night wallpapers (`~/Desktop/Wallpaper/{day,night}`).
+- Custom transparent GTK theme is in `themes/Orianin-Dark-Compact-Transparent`.

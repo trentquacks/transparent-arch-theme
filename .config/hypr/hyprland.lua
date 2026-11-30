@@ -13,7 +13,7 @@ hl.monitor({
     output   = "",
     mode     = "preferred",
     position = "auto",
-    scale    = "auto",
+    scale    = "1",
 })
 
 ---------------------
@@ -37,6 +37,7 @@ hl.on("hyprland.start", function ()
   hl.exec_cmd("systemctl --user start wallpaper-changer.timer")
   hl.exec_cmd("systemctl --user start hyprpolkitagent")
   hl.exec_cmd("hypridle & hyprsunset")
+  hl.exec_cmd("dbus-update-activation-environment --systemd GDK_WAYLAND_DISABLE")
 end)
 
 -------------------------------
@@ -53,6 +54,8 @@ hl.env("QT_QPA_PLATFORMTHEME", "qt5ct")
 hl.env("QT_STYLE_OVERRIDE", "kvantum")
 hl.env("QT_QPA_PLATFORM", "wayland")
 hl.env("EDITOR", "nvim")
+hl.env("GDK_WAYLAND_DISABLE", "ext_background_effect_manager_v1")
+hl.env("MOZ_WAKE_LOCK_TYPE", "WaylandIdleInhibit")
 
 -----------------------
 ----- PERMISSIONS -----
@@ -136,7 +139,7 @@ hl.curve("almostLinear",   { type = "bezier", points = { {0.5, 0.5},   {0.75, 1}
 hl.curve("quick",          { type = "bezier", points = { {0.15, 0},    {0.1, 1}     } })
 
 -- Default springs
-hl.curve("easy",           { type = "spring", mass = 1, stiffness = 71.2633, dampening = 15.8273644 })
+hl.curve("easy",           { type = "spring", mass = 1, stiffness = 500.2633, dampening = 40.8273644 })
 
 hl.animation({ leaf = "global",        enabled = true,  speed = 10,   bezier = "default" })
 hl.animation({ leaf = "border",        enabled = true,  speed = 5.39, bezier = "easeOutQuint" })
@@ -173,7 +176,7 @@ hl.config({
         disable_hyprland_logo    = true, 
         disable_splash_rendering = true,
         focus_on_activate        = true,
-        vrr                      = 0,
+        vrr                      = 2,
     },
 })
 
@@ -256,6 +259,8 @@ hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))    -- dwindle only
 hl.bind("SUPER + K", hl.dsp.layout("swapsplit"))
 hl.bind("SUPER + F", hl.dsp.layout("movetoroot"))
 hl.bind("SUPER + G", hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" }))
+hl.bind("SUPER + M", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }))
+
 
 -- Laptop multimedia keys for volume and LCD brightness
 hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"), { locked = true, repeating = true })
@@ -280,6 +285,13 @@ hl.bind(mainMod .. " + SHIFT + S",  hl.dsp.exec_cmd("hyprshot -m output -m activ
 
 -- hyprlock
 hl.bind(mainMod .. " + L",  hl.dsp.exec_cmd("hyprlock"))
+
+-- Resize windows
+local resizeUnit = 100
+hl.bind(mainMod .. " + SHIFT + L", hl.dsp.window.resize({ x = resizeUnit, y = 0, relative=true }))
+hl.bind(mainMod .. " + SHIFT + J", hl.dsp.window.resize({ x = -resizeUnit, y = 0, relative=true }))
+hl.bind(mainMod .. " + SHIFT + I", hl.dsp.window.resize({ x = 0, y = -resizeUnit, relative=true }))
+hl.bind(mainMod .. " + SHIFT + K", hl.dsp.window.resize({ x = 0, y = resizeUnit, relative=true }))
 
 --------------------------------
 ---- WINDOWS AND WORKSPACES ----
@@ -319,7 +331,7 @@ hl.window_rule({
 
 hl.window_rule({
     name  = "opacity",
-    match = { class = "^(Spotify|nemo|org.gnome.Nautilus|org.pulseaudio.pavucontrol|vesktop|drracket|xdg-desktop-portal-gtk|org.manjaro.pamac.manager|org.gnome.FileRoller)$" },
+    match = { class = "^(Spotify|vesktop|drracket)$" },
 
     opacity = 0.9
 
@@ -351,9 +363,9 @@ hl.layer_rule({
 })
 
 -- Smart gaps
-hl.workspace_rule({ workspace = "w[tv1]", gaps_out = 0, gaps_in = 0 })
-hl.workspace_rule({ workspace = "f[1]", gaps_out = 0, gaps_in = 0 })
+-- hl.workspace_rule({ workspace = "w[tv1]", gaps_out = 0, gaps_in = 0 })
+-- hl.workspace_rule({ workspace = "f[1]", gaps_out = 0, gaps_in = 0 })
 hl.window_rule({ match = { float = false, workspace = "w[tv1]" }, border_size = 0 })
-hl.window_rule({ match = { float = false, workspace = "w[tv1]" }, rounding = 0 })
+-- hl.window_rule({ match = { float = false, workspace = "w[tv1]" }, rounding = 0 })
 hl.window_rule({ match = { float = false, workspace = "f[1]" }, border_size = 0 })
-hl.window_rule({ match = { float = false, workspace = "f[1]" }, rounding = 0 })
+-- hl.window_rule({ match = { float = false, workspace = "f[1]" }, rounding = 0 })

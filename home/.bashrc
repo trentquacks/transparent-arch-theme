@@ -33,12 +33,13 @@ PS1='\W \[\e[38;5;75m\] \[\e[0m\]'
 
 # Set some env variables
 export EDITOR=nvim
+export PATH="$PATH:$HOME/go/bin"
 # export PATH=$PATH:/var/lib/flatpak/exports/bin
 # export PATH=$PATH:/var/lib/flatpak/exports/share/applications
 # export XDG_DATA_DIRS=$XDG_DATA_DIRS:/var/lib/flatpak/exports/share/applications
 
 #
-/home/wuki/bin/random_chafa.sh
+"$HOME/bin/random_chafa.sh"
 echo -ne "\033[38;5;75m✦\033[0m" $USER 
 echo -ne "\033[38;5;75m  ᶻ 𝗓 𐰁 \033[0m"
 echo -ne "$awake"
@@ -46,5 +47,4 @@ echo -ne "\033[38;5;75m  ོ༘₊\033[0m" $daytoday
 echo
 echo
 
-export PATH=$PATH:/home/wuki/.spicetify
-export PATH=$PATH:~/.spicetify
+export PATH="$PATH:$HOME/.spicetify"
